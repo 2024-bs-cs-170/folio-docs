@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio Docs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%235046e5'/%3E%3Crect x='10' y='12' width='20' height='3' rx='1.5' fill='%23fff'/%3E%3Crect x='10' y='18.5' width='20' height='3' rx='1.5' fill='%23fff'/%3E%3Crect x='10' y='25' width='12' height='3' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pro.css">
+<style id="printStyle"></style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<div id="home" class="view">
+  <header class="home-header">
+    <div class="brand"><span class="logo" data-logo></span><span class="brand-name">Folio <b>Docs</b></span></div>
+    <label class="home-search"><span data-icon="search"></span><input id="homeSearch" type="search" placeholder="Search documents" autocomplete="off"></label>
+    <div class="home-actions">
+      <button class="btn" id="openFileBtn" title="Open a .docx, .html, .md, .txt or backup file"><span data-icon="upload"></span><span class="lbl">Open file</span></button>
+      <button class="icon-btn" id="themeBtn" title="Toggle dark theme"><span data-icon="moon"></span></button>
+      <button class="icon-btn" id="homeMenuBtn" title="More"><span data-icon="more"></span></button>
+    </div>
+  </header>
+
+  <section class="templates">
+    <div class="wrap">
+      <h2>Start a new document</h2>
+      <div class="template-grid" id="templateGrid"></div>
+    </div>
+  </section>
+
+  <section class="recent">
+    <div class="wrap">
+      <div class="recent-head">
+        <div class="tabs" id="homeTabs">
+          <button class="tab on" data-tab="all">Recent</button>
+          <button class="tab" data-tab="starred">Starred</button>
+          <button class="tab" data-tab="trash">Trash</button>
+        </div>
+        <span class="spacer"></span>
+        <select id="sortSel" class="sel" title="Sort">
+          <option value="updated">Last modified</option>
+          <option value="created">Date created</option>
+          <option value="title">Title A–Z</option>
+        </select>
+        <button class="icon-btn" id="viewToggle" title="Switch between grid and list"></button>
+      </div>
+      <div class="doc-grid" id="docGrid"></div>
+      <div class="empty hidden" id="emptyState"></div>
+    </div>
+  </section>
+  <footer class="home-foot">Your documents are stored privately in this browser on this device. Everything works offline.</footer>
+</div>
+
+<!-- ============ EDITOR ============ -->
+<div id="editor" class="view hidden">
+  <header class="ed-header" id="edHeader">
+    <button class="logo-btn" id="homeBtn" title="Back to all documents"><span data-logo></span></button>
+    <div class="ed-titlebox">
+      <div class="title-row">
+        <input id="docTitle" spellcheck="false" autocomplete="off" title="Rename">
+        <button class="icon-btn sm" id="starBtn" title="Star"></button>
+        <span class="save-status" id="saveStatus"></span>
+      </div>
+      <nav class="menubar" id="menubar"></nav>
+    </div>
+    <div class="ed-right">
+      <button class="icon-btn" id="historyBtn" title="Version history"><span data-icon="history"></span></button>
+      <button class="icon-btn badge-host" id="commentsBtn" title="Show comments"><span data-icon="comment"></span></button>
+      <button class="btn primary" id="downloadBtn"><span data-icon="download"></span><span class="lbl">Download</span></button>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar"></div>
+
+  <div class="ed-body">
+    <aside class="outline" id="outline">
+      <div class="ol-head"><span>Document outline</span><button class="icon-btn sm" id="outlineClose" title="Hide outline"><span data-icon="close"></span></button></div>
+      <div id="outlineList"></div>
+    </aside>
+    <button class="outline-open hidden" id="outlineOpen" title="Show document outline"><span data-icon="outline"></span></button>
+
+    <main class="canvas" id="canvas">
+      <div class="zoomer" id="zoomer">
+        <div class="ruler" id="ruler"></div>
+        <div class="page" id="page">
+          <div class="page-guides" id="pageGuides"></div>
+          <div class="doc-header" id="docHeader" contenteditable="true" data-placeholder="Header"></div>
+          <div class="content doc" id="content" contenteditable="true" spellcheck="true"></div>
+          <div class="doc-footer" id="docFooter" contenteditable="true" data-placeholder="Footer"></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="find-panel hidden" id="findPanel">
+      <div class="find-row">
+        <input type="text" id="findInput" placeholder="Find in document" autocomplete="off">
+        <span class="find-count" id="findCount"></span>
+        <button class="icon-btn sm" id="findPrev" title="Previous (Shift+Enter)"><span data-icon="chevronUp"></span></button>
+        <button class="icon-btn sm" id="findNext" title="Next (Enter)"><span data-icon="chevronDown"></span></button>
+        <button class="icon-btn sm" id="findClose" title="Close (Esc)"><span data-icon="close"></span></button>
+      </div>
+      <div class="find-row hidden" id="replaceRow">
+        <input type="text" id="replaceInput" placeholder="Replace with" autocomplete="off">
+        <button class="btn sm" id="replaceOne">Replace</button>
+        <button class="btn sm" id="replaceAll">All</button>
+      </div>
+      <div class="find-row opts">
+        <label><input type="checkbox" id="findCase"> Match case</label>
+        <label><input type="checkbox" id="findWord"> Whole words</label>
+        <span class="spacer"></span>
+        <button class="link-btn" id="findToggleReplace">Replace…</button>
+      </div>
+    </div>
+
+    <aside class="comments-panel hidden" id="commentsPanel"></aside>
+  </div>
+
+  <footer class="statusbar">
+    <button class="sb-btn" id="sbWords" title="Word count"></button>
+    <span id="sbSel"></span>
+    <span id="sbPages"></span><button class="sb-btn" id="traceBtn" title="View database and upload details">Data flow</button>
+    <span class="spacer"></span>
+    <span id="sbMode"></span>
+    <button class="sb-btn" id="zoomOut" title="Zoom out">−</button>
+    <button class="sb-btn" id="sbZoom" title="Reset zoom">100%</button>
+    <button class="sb-btn" id="zoomIn" title="Zoom in">+</button>
+  </footer>
+</div>
+
+<input type="file" id="fileInput" accept=".docx,.html,.htm,.txt,.md,.markdown,.json" hidden>
+<input type="file" id="imageInput" accept="image/*" multiple hidden>
+<input type="file" id="videoInput" accept="video/*" multiple hidden>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="app.js"></script>
+<script src="pro.js"></script>
+</body>
+</html>
